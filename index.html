@@ -105,6 +105,13 @@ h2{font-size:26px;line-height:1.4;font-weight:800;text-align:center;letter-spaci
 .radio-row span.dashed{border-style:dashed;line-height:1.5}
 .radio-row input:checked+span{border-color:var(--red);background:#FDEEF0;color:var(--red)}
 .check{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--taupe);cursor:pointer}
+.field>label.check{display:flex;font-size:13.5px;font-weight:400;margin-bottom:0;line-height:1.6}
+.cond{background:var(--white);border-radius:20px;padding:20px 22px;margin-top:28px;box-shadow:0 6px 20px rgba(200,36,59,.06)}
+.cond-title{font-size:13px;font-weight:800;color:var(--rose);letter-spacing:2px;margin-bottom:10px}
+.cond ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.cond li{font-size:15px;font-weight:700;display:flex;gap:10px;align-items:baseline}
+.cond li::before{content:"✓";color:var(--red);font-weight:900}
+.cond li small{font-size:13px;font-weight:400;color:var(--taupe)}
 .check input{margin-top:3px;width:18px;height:18px;accent-color:var(--red);flex-shrink:0}
 .consent-box{background:var(--cream);border-radius:12px;padding:14px 16px;margin-bottom:12px;font-size:13px}
 .consent-box summary{display:flex;justify-content:space-between;cursor:pointer;list-style:none;font-weight:600}
@@ -155,7 +162,7 @@ footer .copy{font-size:11.5px;color:#B79AA0;margin-top:8px}
 <nav class="top-nav">
   <div class="wrap">
     <div class="brand-mini"><svg width="33" height="22"><use href="#maru-logo"/></svg>MARU</div>
-    <a class="nav-ask" href="http://pf.kakao.com/_falvX/friend" target="_blank" rel="noopener">💬 문의하기</a>
+    <a class="nav-ask" href="https://pf.kakao.com/_falvX/friend" target="_blank" rel="noopener">💬 문의하기</a>
   </div>
 </nav>
 
@@ -239,7 +246,7 @@ footer .copy{font-size:11.5px;color:#B79AA0;margin-top:8px}
     </div>
     <div class="ask-box reveal">
       <p>더 궁금한 게 있으신가요?<br><span>카카오톡으로 편하게 물어보세요 :)</span></p>
-      <a href="http://pf.kakao.com/_falvX/friend" target="_blank" rel="noopener" class="ask-btn">💬 카카오톡으로 문의하기</a>
+      <a href="https://pf.kakao.com/_falvX/friend" target="_blank" rel="noopener" class="ask-btn">💬 카카오톡으로 문의하기</a>
     </div>
   </div>
 </section>
@@ -251,18 +258,21 @@ footer .copy{font-size:11.5px;color:#B79AA0;margin-top:8px}
     <h2 class="reveal" id="apply-top">첫 마루는<br><span class="red">12월 19일(토)</span>,<br>오사카에서 열려요</h2>
     <p class="lead reveal">신청서를 꼼꼼히 확인한 뒤<br><span class="nb">잘 맞는 분들께 개별 연락드려요 :)</span></p>
 
+    <div class="cond reveal">
+      <p class="cond-title">참가 조건</p>
+      <ul>
+        <li>한국 남성</li>
+        <li>1980 ~ 2001년생</li>
+        <li>자기관리가 되어 있는 분</li>
+      </ul>
+    </div>
+
     <form class="apply-form reveal" id="apply-form">
       <div class="field">
         <label for="af-name">이름</label>
         <input type="text" id="af-name" name="이름" placeholder="예: 홍길동" required>
       </div>
-      <div class="field">
-        <span class="lbl">성별</span>
-        <div class="radio-row">
-          <label><input type="radio" name="성별" value="남" required><span>남</span></label>
-          <label><input type="radio" name="성별" value="여"><span>여</span></label>
-        </div>
-      </div>
+      <input type="hidden" name="성별" value="남">
       <div class="field">
         <span class="lbl">참가 가능한 일정을 선택해주세요 :)</span>
         <div class="radio-row" style="flex-direction:column">
@@ -272,7 +282,8 @@ footer .copy{font-size:11.5px;color:#B79AA0;margin-top:8px}
       </div>
       <div class="field">
         <label for="af-birth">출생연도</label>
-        <input type="number" id="af-birth" name="출생연도" placeholder="예: 1990" min="1960" max="2008" inputmode="numeric" required>
+        <input type="number" id="af-birth" name="출생연도" placeholder="예: 1990" min="1980" max="2001" inputmode="numeric" required>
+        <small>1980 ~ 2001년생까지 신청할 수 있어요</small>
       </div>
       <div class="field">
         <label for="af-height">키 (cm)</label>
@@ -308,7 +319,7 @@ footer .copy{font-size:11.5px;color:#B79AA0;margin-top:8px}
         <span id="af-done-msg"></span>
         <button type="button" id="af-done-copy">복사</button>
       </div>
-      <a href="http://pf.kakao.com/_falvX/friend" target="_blank" rel="noopener" id="af-done-kakao" class="af-done-kakao">💬 마루 카카오톡 채널 열기</a>
+      <a href="https://pf.kakao.com/_falvX/friend" target="_blank" rel="noopener" id="af-done-kakao" class="af-done-kakao">💬 마루 카카오톡 채널 열기</a>
       <ol class="af-done-steps">
         <li>위 노란 버튼을 눌러 채널을 열어요</li>
         <li>채팅창에 <b>붙여넣기</b> (입력창 길게 누르기)</li>
@@ -321,7 +332,7 @@ footer .copy{font-size:11.5px;color:#B79AA0;margin-top:8px}
 
 <footer>
   <div class="wrap">
-    <p class="kakao">궁금한 건 편하게 카카오톡 채널로 물어보세요<br><a href="http://pf.kakao.com/_falvX/friend" target="_blank" rel="noopener">마루 채널 바로가기</a></p>
+    <p class="kakao">궁금한 건 편하게 카카오톡 채널로 물어보세요<br><a href="https://pf.kakao.com/_falvX/friend" target="_blank" rel="noopener">마루 채널 바로가기</a></p>
     <p class="brand">MARU</p>
     <p class="copy">© MARU · 한일 로테이션 소개팅</p>
   </div>
@@ -398,6 +409,12 @@ footer .copy{font-size:11.5px;color:#B79AA0;margin-top:8px}
     document.getElementById('af-done-kakao').addEventListener('click', function(){ copyText(doneBox.dataset.msg || ''); });
     document.getElementById('af-done-again').addEventListener('click', function(){
       doneBox.style.display = 'none'; form.style.display = ''; form.scrollIntoView({behavior:'smooth'});
+    });
+
+    var birth = document.getElementById('af-birth');
+    birth.addEventListener('input', function(){
+      var v = Number(birth.value);
+      birth.setCustomValidity(birth.value && (v < 1980 || v > 2001) ? '참가 대상은 1980~2001년생이에요' : '');
     });
 
     form.addEventListener('submit', function(e){
