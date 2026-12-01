@@ -143,6 +143,15 @@ footer .copy{font-size:11.5px;color:#B79AA0;margin-top:8px}
 .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(251,244,236,0),var(--cream) 35%)}
 .sticky-cta .btn-primary{max-width:440px;margin:0 auto;box-shadow:0 8px 24px rgba(200,36,59,.28)}
 
+
+/* 옆 고정 버튼 */
+.float-stack{position:fixed;right:12px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:25;transition:opacity .2s}
+.float-btn{display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none}
+.float-btn .circle{width:44px;height:44px;border-radius:50%;background:#fff;border:1.5px solid var(--pink);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(200,36,59,.12)}
+.float-btn .circle svg{width:20px;height:20px;stroke:var(--red)}
+.float-btn .label{font-size:10px;font-weight:600;color:#fff;background:rgba(74,42,46,.78);padding:1px 6px;border-radius:8px;white-space:nowrap}
+body.form-in-view .float-stack{opacity:0;pointer-events:none}
+@media (max-width:360px){.float-btn .circle{width:38px;height:38px}.float-btn .circle svg{width:17px;height:17px}}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
 .reveal.in{opacity:1;transform:none}
 </style>
@@ -166,6 +175,21 @@ footer .copy{font-size:11.5px;color:#B79AA0;margin-top:8px}
     <a class="nav-ask" href="https://pf.kakao.com/_falvX/friend" target="_blank" rel="noopener">💬 문의하기</a>
   </div>
 </nav>
+
+<div class="float-stack">
+  <a class="float-btn" href="https://m.blog.naver.com/marumeet_" target="_blank" rel="noopener">
+    <span class="circle"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h4"/></svg></span>
+    <span class="label">블로그</span>
+  </a>
+  <a class="float-btn" href="https://cafe.naver.com/f-e/cafes/31797555/menus/0?viewType=L" target="_blank" rel="noopener">
+    <span class="circle"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V9z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5v2M11 3v2.5M14 3.5v2"/></svg></span>
+    <span class="label">카페</span>
+  </a>
+  <a class="float-btn" href="https://pf.kakao.com/_falvX/friend" target="_blank" rel="noopener">
+    <span class="circle"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-4 4V5z"/></svg></span>
+    <span class="label">문의</span>
+  </a>
+</div>
 
 <!-- 1. 히어로 -->
 <section class="hero">
@@ -375,6 +399,7 @@ footer .copy{font-size:11.5px;color:#B79AA0;margin-top:8px}
     if(!('IntersectionObserver' in window) || !sticky || !target) return;
     new IntersectionObserver(function(en){
       sticky.style.display = en[0].isIntersecting ? 'none' : '';
+      document.body.classList.toggle('form-in-view', en[0].isIntersecting);
     }, {threshold:.05}).observe(target);
   })();
 
